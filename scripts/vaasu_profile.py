@@ -144,20 +144,56 @@ def icons(fg):
     ('Git','<path fill="#f05033" d="M14 0L28 14 14 28 0 14Z"/><path stroke="white" stroke-width="2" fill="none" d="M8 6L20 18M13 11V21"/>'+''.join(f'<circle cx="{x}" cy="{y}" r="2.1" fill="white"/>' for x,y in [(13,11),(13,21),(20,18)])),
     ('Linux',f'<path d="M7 10Q6 1 14 1T21 10L26 23H2Z" fill="{fg}"/><ellipse cx="14" cy="19" rx="7" ry="8" fill="#abb3bc"/><path d="M9 10L14 7 19 10 14 13ZM1 26L5 20 12 27ZM27 26L22 20 16 27Z" fill="#eaae19"/>'),
     ('Actions','<g stroke="#408ce7" fill="none" stroke-width="2"><circle cx="8" cy="8" r="7"/><path d="M5 8L7 10 11 6M8 15V21H16"/><circle cx="21" cy="21" r="5"/></g>')]
+
+
+class MotionPanel(Panel):
+    """Stagger entrances within one clock so everything clears together."""
+    period = 8000
+    def __init__(self, *args):
+        super().__init__(*args)
+        self.rules = []
+
+    def cue(self, start, duration, initial, easing='linear'):
+        # CSS percentages keep every animation on the same eight-second cycle.
+        # Use fill-box only for centered transforms, never the placement group.
+        name = 'cue' + str(len(self.rules))
+        a = 100 * start / self.period
+        b = 100 * (start + duration) / self.period
+        if not 0 <= a < b < 98:
+            raise ValueError('Entrance must finish before the panel clears')
+        self.rules.append(
+            f'@keyframes {name}{{0%,{a:g}%{{opacity:0;transform:{initial}}}'
+            f'{b:g}%,98%{{opacity:1;transform:none}}99%,100%{{opacity:0}}}}'
+        )
+        self.add(f'<g class="motion" style="--cue:{name};--ease:{easing}">')
+
+    def finish(self):
+        # All artwork is visible by default, including in reduced-motion mode.
+        self.parts[1] = ('<style>\n'
+            "text{font-family:Consolas,'Liberation Mono',monospace}\n"
+            + '\n'.join(self.rules)
+            + '\n@media (prefers-reduced-motion:no-preference){\n'
+            '  .motion{transform-box:fill-box;transform-origin:center;'
+            f'animation:var(--cue) {self.period}ms var(--ease) infinite both}}\n'
+            '}</style>')
+        return super().finish()
+
+
 def stack(th):
-    p=Panel(th,900,212,'Development stack',loop=True)
+    p=MotionPanel(th,900,212,'Development stack')
     marks=icons(p.ink)
     p.title(14,32,'stack',f'ls ~/stack | wc -l  {len(marks)}')
     for i,(label,mark) in enumerate(marks):
         x,y=65+110*(i%8),61+79*(i//8)
-        p.begin(i*75)
+        # Turn the complete icon and its caption from edge-on to face-on.
+        p.cue(20+i*117, 180, 'scaleX(0)', 'cubic-bezier(.3,.1,.35,1)')
         p.add(f'<g transform="translate({x-14} {y})">{mark}</g>')
         p.text(x,y+49,label,14,anchor='middle')
         p.end()
     return p.finish()
 
 def stats(th,repos,c):
-    p=Panel(th,900,244,'Public repository statistics and language breakdown',loop=True)
+    p=MotionPanel(th,900,244,'Public repository statistics and language breakdown')
     p.title(14,33,'stats','activity / past year')
     p.title(493,33,'languages','by code bytes')
     series=[('commits',c['totalCommitContributions']),('PRs',c['totalPullRequestContributions']),('issues',c['totalIssueContributions']),('stars',sum(r['stargazerCount'] for r in repos)),('repos',len(repos))]
@@ -165,11 +201,17 @@ def stats(th,repos,c):
     for i,(label,n) in enumerate(series):
         x=51+90*i
         blocks=math.ceil(11*n/scale)
+        # Drop individual segments from a common height, left column first.
+        start=1300+i*170
         for k in range(blocks):
-            p.begin(k*65)
+            fall=175-k*10-50
+            p.cue(start+k*55, 275, f'translateY(-{fall}px)', 'ease-in')
             p.rect(x-22,175-k*10,44,8,p.red[2+int(2*k/max(1,blocks-1))],1)
             p.end()
+        landed=start+(blocks-1)*55+275 if blocks else start+275
+        p.cue(landed, 110, 'none')
         p.text(x,173-10*blocks,f'{n:,}',15,b=True,anchor='middle')
+        p.end()
         p.text(x,206,label,14,p.sub,anchor='middle')
     langs=Counter()
     for repo in repos:
@@ -184,12 +226,15 @@ def stats(th,repos,c):
         for j,(lang,n) in enumerate(items):
             upto=round(100*sum(v for _,v in items[:j+1])/total)
             for k in range(last,upto):
-                p.begin(k*9)
+                # Grow one square at a time in row-major order.
+                p.cue(1300+k*17, 85, 'scale(0)', 'ease-out')
                 p.rect(494+k%10*13,60+k//10*13,11,11,colors[j])
                 p.end()
+            p.cue(1590+j*185, 140, 'none')
             p.rect(649,70+31*j,10,10,colors[j])
             p.text(669,80+31*j,lang[:14],14)
             p.text(885,80+31*j,f'{n/total:.1%}',14,p.sub,anchor='end')
+            p.end()
             last=upto
     else:p.text(494,92,'No code bytes reported',14,p.sub)
     p.text(14,230,'Stars and repos are current totals.',12,p.sub)
