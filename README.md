@@ -1,4 +1,4 @@
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="profile-assets/header-v2-dark.svg"><img width="100%" src="profile-assets/header-v2-light.svg" alt="VAASU | AI and Analytics | Pune, India"></picture></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="profile-assets/header-v2-dark.svg"><img width="100%" src="profile-assets/header-v2-light.svg" alt="Pranav | AI and Analytics | Pune, India"></picture></p>
 
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="profile-assets/about-dark.svg"><img width="100%" src="profile-assets/about-light.svg" alt="Project summaries and latest public revisions"></picture></p>
 

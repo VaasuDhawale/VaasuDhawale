@@ -319,7 +319,7 @@ def make(out,headers,repos,c,refresh=False):
         return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{path}-dark.svg">'
                 f'<img width="{width}" src="{path}-light.svg" alt="{escape(alt,quote=True)}"></picture>')
     labels={
-        'header-v2':'VAASU | AI and Analytics | Pune, India',
+        'header-v2':'Pranav | AI and Analytics | Pune, India',
         'about':'Project summaries and latest public revisions',
         'stack':' / '.join(name for name,_ in icons('#888')),
         'stats':'Past-year activity, public repo totals and code languages',
@@ -341,7 +341,7 @@ def make(out,headers,repos,c,refresh=False):
     jobs.mkdir(parents=True,exist_ok=True)
     (jobs/'refresh-profile.yml').write_text(WORKFLOW,encoding='utf-8')
     html="""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VAASU · Profile preview</title><style>
+<title>Pranav · Profile preview</title><style>
 body{background:#0d1117;color:#e6edf3;margin:0;font:14px system-ui}
 main,nav{max-width:900px;margin:0 auto;padding:0 16px}nav{display:flex;align-items:center;gap:12px;justify-content:flex-end;padding-block:12px}
 button{font:inherit;border:1px solid #8888;color:inherit;background:transparent;border-radius:6px;padding:6px 14px;cursor:pointer}
