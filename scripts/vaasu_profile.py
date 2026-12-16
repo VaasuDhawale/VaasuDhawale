@@ -71,11 +71,23 @@ text{font-family:Consolas,'Liberation Mono',monospace}
 @media (prefers-reduced-motion:no-preference){.enter{animation:build .37s steps(5,end) both}}
 </style>"""
 
+# Keep prose still after its entrance. Replay only the icons and data graphics.
+LOOP_CSS = """<style>
+text{font-family:Consolas,'Liberation Mono',monospace}
+@keyframes rebuild{
+  0%,100%{opacity:.18;transform:translateY(4px)}
+  6%,96%{opacity:1;transform:translateY(0)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .enter{animation:rebuild 8s steps(6,end) infinite both}
+}
+</style>"""
+
 class Panel:
-    def __init__(self, theme, w, h, label):
+    def __init__(self, theme, w, h, label, *, loop=False):
         self.bg,self.ink,self.sub,self.line,self.red = THEMES[theme]
         self.a = '#ff5943' if theme=='dark' else '#c62c1c'
-        self.parts=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img"><title>{escape(label)}</title>', CSS]
+        self.parts=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img"><title>{escape(label)}</title>', LOOP_CSS if loop else CSS]
     def add(self,s):
         self.parts.append(s)
     def begin(self,ms):
@@ -133,7 +145,7 @@ def icons(fg):
     ('Linux',f'<path d="M7 10Q6 1 14 1T21 10L26 23H2Z" fill="{fg}"/><ellipse cx="14" cy="19" rx="7" ry="8" fill="#abb3bc"/><path d="M9 10L14 7 19 10 14 13ZM1 26L5 20 12 27ZM27 26L22 20 16 27Z" fill="#eaae19"/>'),
     ('Actions','<g stroke="#408ce7" fill="none" stroke-width="2"><circle cx="8" cy="8" r="7"/><path d="M5 8L7 10 11 6M8 15V21H16"/><circle cx="21" cy="21" r="5"/></g>')]
 def stack(th):
-    p=Panel(th,900,212,'Development stack')
+    p=Panel(th,900,212,'Development stack',loop=True)
     marks=icons(p.ink)
     p.title(14,32,'stack',f'ls ~/stack | wc -l  {len(marks)}')
     for i,(label,mark) in enumerate(marks):
@@ -145,7 +157,7 @@ def stack(th):
     return p.finish()
 
 def stats(th,repos,c):
-    p=Panel(th,900,244,'Public repository statistics and language breakdown')
+    p=Panel(th,900,244,'Public repository statistics and language breakdown',loop=True)
     p.title(14,33,'stats','activity / past year')
     p.title(493,33,'languages','by code bytes')
     series=[('commits',c['totalCommitContributions']),('PRs',c['totalPullRequestContributions']),('issues',c['totalIssueContributions']),('stars',sum(r['stargazerCount'] for r in repos)),('repos',len(repos))]
@@ -198,7 +210,7 @@ def activity(th,c):
         run=run+1 if bydate.get(day,0)>0 else 0
         best=max(best,run)
         if day==now:cur=run
-    p=Panel(th,900,217,'Contribution calendar and streaks over the past year')
+    p=Panel(th,900,217,'Contribution calendar and streaks over the past year',loop=True)
     p.title(14,32,'streak',f"{data['totalContributions']:,} contributions / past year")
     start-=timedelta(days=(start.weekday()+1)%7)
     maxima=max(1,max(bydate.values()))

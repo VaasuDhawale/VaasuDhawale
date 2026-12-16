@@ -1,11 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-labelledby="title">
 <title id="title">VAASU | AI and Analytics | Pune, India</title>
 <style>
-        @keyframes reveal {from {opacity:0} to {opacity:1}}
-        @media (prefers-reduced-motion:no-preference) {
-          .tile {animation:reveal .56s steps(5,end) both}
-        }
-        </style>
+@keyframes reveal{
+  0%,100%{opacity:.10}
+  7%,96%{opacity:1}
+}
+@media (prefers-reduced-motion:no-preference){
+  .tile{animation:reveal 8s steps(6,end) infinite both}
+}
+</style>
 <g transform="translate(7 3) scale(.1)">
 <path fill="#270e14" class="tile" style="animation-delay:0ms" d="M1116 1296h33v33h-33zM1008 1332h33v33h-33zM1152 1332h33v33h-33zM1728 1332h33v33h-33zM1152 1368h33v33h-33zM1008 1476h33v33h-33zM1080 1476h33v33h-33zM1368 1584h33v33h-33zM1260 1656h33v33h-33zM1368 1692h33v33h-33zM1692 1764h33v33h-33zM1188 1872h33v33h-33zM1656 1872h33v33h-33zM900 2052h33v33h-33zM1512 2052h33v33h-33zM972 2088h33v33h-33zM936 2124h33v33h-33zM1620 2124h33v33h-33zM864 2160h33v33h-33zM1080 2160h33v33h-33zM972 2268h33v33h-33zM936 2340h33v33h-33zM1044 2340h33v33h-33zM1260 2376h33v33h-33zM1044 2412h33v33h-33zM1836 2412h33v33h-33zM1224 2448h33v33h-33zM1296 2448h33v33h-33zM792 2556h33v33h-33zM1260 2556h33v33h-33zM1296 2628h33v33h-33zM1584 2628h33v33h-33zM2016 2628h33v33h-33zM1044 2664h33v33h-33z"/>
 <path fill="#3f1016" class="tile" style="animation-delay:0ms" d="M1152 792h33v33h-33zM1188 1224h33v33h-33zM1080 1260h33v33h-33zM1656 1296h33v33h-33zM1440 1404h33v33h-33zM1404 1476h33v33h-33zM1512 1512h33v33h-33zM1800 1512h33v33h-33zM1440 1620h33v33h-33zM1296 1800h33v33h-33zM1260 1836h33v33h-33zM1044 1908h33v33h-33zM1296 1908h33v33h-33zM1368 1908h33v33h-33zM432 2016h33v33h-33zM1764 2052h33v33h-33zM1008 2376h33v33h-33zM108 2412h33v33h-33zM468 2412h33v33h-33zM612 2412h33v33h-33zM1620 2520h33v33h-33z"/>
