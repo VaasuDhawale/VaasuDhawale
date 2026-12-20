@@ -1,3 +1,25 @@
+# Pranav
+
+Building intelligent AI systems. AI & Analytics | Software Development.
+
+## Projects
+
+[Meeting Mind](https://github.com/VaasuDhawale/Meeting-Mind) — Turn meetings into evidence-backed reports.
+
+[LifeLens](https://github.com/VaasuDhawale/LifeLens) — Search files and photos entirely offline.
+
+[ContentFlow AI](https://github.com/VaasuDhawale/ContentFlow_Ai) — Build content workflows in JavaScript.
+
+[LinkedIn Profile Optimizer](https://github.com/VaasuDhawale/LinkedIn-Profile-Optimizer) — Refine LinkedIn headlines and profile text.
+
+[AgentShield](https://github.com/VaasuDhawale/AgentShield) — Monitor AI agents and review risky tool calls.
+
+## Stack
+
+Python, C++, JavaScript, Kotlin, React, FastAPI, PyTorch, Docker, HTML, CSS, Tailwind, SQL, Redis, Git, Linux and Actions.
+
+---
+
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="profile-assets/header-v2-dark.svg"><img width="100%" src="profile-assets/header-v2-light.svg" alt="Pranav | AI and Analytics | Pune, India"></picture></p>
 
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="profile-assets/about-dark.svg"><img width="100%" src="profile-assets/about-light.svg" alt="Project summaries and latest public revisions"></picture></p>
